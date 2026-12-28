@@ -7,8 +7,8 @@ description: Prepare complete, evidence-based changelog and pull request content
 - Create one feature branch per story as `feature/<STORY-ID>` from `main`.
 - Create one PR per story against `main`; do not combine stories in one PR.
 - Title the PR with `<STORY-ID>: <lean story title>`.
-- Add the Confluence story URL and local execution-summary path to the PR description.
-- Add the PR URL to the execution status and the Confluence execution overview only after publication approval and only after the PR exists.
+- Add both the Confluence source-story URL and separate execution-summary page URL, plus the local execution-summary path, to the PR description.
+- Add a PR URL to the execution status and separate Confluence execution-summary page only after publication approval, after the PR exists, and after the human supplies its URL. Never add the PR URL to or overwrite the source-story page.
 
 Inspect the final diff, review findings, verification results, and limitations. Prepare a changelog entry and a PR description containing:
 

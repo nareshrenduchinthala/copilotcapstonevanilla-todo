@@ -2,9 +2,12 @@
 
 - Story ID:
 - Story title:
-- Confluence page title:
-- Confluence page ID:
-- Confluence URL:
+- Source story page title:
+- Source story page ID:
+- Source story URL:
+- Execution-summary page title:
+- Execution-summary page ID:
+- Execution-summary page URL:
 - Current phase:
 - Overall status:
 - Requirements approved:
@@ -29,5 +32,5 @@
 ## Confluence synchronization
 
 - Last local update:
-- Last Confluence update:
+- Last phase synchronized to execution-summary page:
 - Synchronization status:

@@ -26,4 +26,4 @@ run userstory-1
 
 Each story run creates `feature/<STORY-ID>` and, after approval, one story-specific PR to `main`.
 
-The Confluence source is the `copilotcap` Space (`copilotcapstonevanilla-todo`) under `https://epam-team-lkajbv5j.atlassian.net/wiki`.
+The supplied page in the `copilotcap` Space (`copilotcapstonevanilla-todo`) under `https://epam-team-lkajbv5j.atlassian.net/wiki` remains the story source. Orchestra creates a separate `<STORY-ID> - Execution Summary` page for each execution and updates it after each completed phase. The PR URL is added only after the PR exists and the human supplies the URL.
