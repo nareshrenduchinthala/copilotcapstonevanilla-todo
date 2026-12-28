@@ -7,6 +7,8 @@ description: Coordinate one story execution through reusable SDLC phase skills
 ## Story setup
 
 - Require a stable story ID and Confluence page title or page ID.
+- Treat the supplied Confluence page as the immutable story source. Create a separate Confluence execution-summary page for each story, titled `<STORY-ID> - Execution Summary`; never put execution tracking on or replace the source story page.
+- Create the execution-summary page when the story execution starts, record its title, ID, and URL locally, and update it after each completed phase when Confluence is available. If synchronization fails, keep the local status current and record the blocker.
 - Keep user stories lean: exactly one acceptance criterion and no more than two requirements total.
 - Split broad behavior into separate stories rather than adding scenarios to one acceptance criterion.
 - Keep each requirements artifact limited to two functional or non-functional requirements.
@@ -63,4 +65,4 @@ user-stories/<STORY-ID>/
 
 ## Execution status
 
-Update `execution-status.md` after each phase with story ID, Confluence page, current phase, status, artifact paths, blockers, approval state, and PR link. Never record completion until the phase output is actually validated. If Confluence integration is unavailable, state that the local overview is authoritative until synchronized.
+Update `execution-status.md` after each phase with the source story page and separate execution-summary page titles, IDs, and URLs; current phase; status; artifact paths; blockers; approval state; and PR link. Never record completion until the phase output is actually validated. Add the PR URL to the local status and execution-summary page only after the PR exists and the human has supplied its URL. If Confluence integration is unavailable, state that the local overview is authoritative until synchronized.
