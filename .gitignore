@@ -22,6 +22,9 @@ ehthumbs.db
 *.njsproj
 *.sln
 
+# Human-managed local approval state
+sdlc-approvals.json
+
 # Build outputs
 dist/
 build/

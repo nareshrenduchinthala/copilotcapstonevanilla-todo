@@ -1,48 +1,75 @@
 # simple-vanilla-todo
-```markdown
-# simple-vanilla-todo
 
-Simple, dependency-free to‑do starter built with plain HTML, CSS and JavaScript.
+A dependency-free to-do application built with HTML, CSS, and JavaScript.
 
-This repository contains a small, beginner-friendly to‑do application you can use as a learning project or starter template. It uses no frameworks or build tools — just static HTML, CSS and JavaScript — and includes the following features:
+Open `index.html` in a browser to run it locally. It persists tasks in localStorage and supports add, complete, execute, duplicate detection, and remove operations.
 
-- Add, complete, and remove tasks
-- Duplicate detection (case-insensitive) with a toast alert
-- "Execute" tasks: mark a task as executed and record the timestamp
-- Persistent state using localStorage (tasks, completed & executed state are saved)
-- Small, responsive layout and clean code comments so it's easy to extend
-- Ready to deploy to GitHub Pages (optional workflow available)
+## Agentic SDLC workflow
 
-Getting started
-1. Clone the repository:
-   - git clone git@github.com:<Farhanb1>/simple-vanilla-todo.git
-2. Open index.html in your browser to run locally.
-3. Edit files and refresh to see changes.
+The repository includes a reusable, phase-based workflow under `.github/`:
 
-Files included
-- index.html — markup and basic structure
-- styles.css — styling and responsive layout
-- script.js — application logic (add/remove/execute/duplicate checks + persistence)
-- README.md — this file
+- `.github/agents/`: phase and orchestration agents
+- `.github/prompts/`: slash prompts that start a workflow phase
+- `.github/instructions/`: repository and task instructions
+- `.github/hooks/`: approval and execution safeguards
+- `.github/skills/`: reusable phase procedures
 
-Suggested next steps / ideas
-- Add inline edit for tasks
-- Add filtering (All / Active / Completed / Executed)
-- Add drag-to-reorder using HTML5 drag/drop or a small library
-- Connect to a backend (Firebase/Netlify Functions) for cross-device sync
-- Add unit tests for the JS logic
+## SDLC Orchestra
 
-Deploying to GitHub Pages (quick option)
-- Option A (recommended for automated deploy): Add the included GitHub Actions workflow to .github/workflows/deploy.yml and push to main; it will publish to the gh-pages branch.
-- Option B (simple): Put the site files into a docs/ folder on the main branch and set GitHub Pages source to main / docs.
+Use the `SDLC Orchestra` agent or `/sdlc-run` prompt for a user-story execution. Orchestra reads the supplied Confluence story page and:
 
-Repository topics (recommended)
-- vanilla-js
-- todo
-- beginner-project
-- github-pages
-- static-site
+1. creates the story folder structure;
+2. routes work to the reusable phase agent and skill;
+3. validates prerequisites and human approvals;
+4. tracks phase evidence locally;
+5. updates the Confluence execution summary when integration is available.
 
-License
-- You can add your preferred license (MIT is common for starters).
+## User-story output structure
+
+Every story execution uses:
+
+```text
+user-stories/<STORY-ID>/
+  confluence.md
+  execution-status.md
+  01-requirements/
+  02-architecture/
+  03-design-review/
+  04-implementation-plan/
+  05-implementation/
+  06-code-review/
+  07-verification/
+  08-pull-request/
 ```
+
+See [user-stories/README.md](./user-stories/README.md) for the execution layout and [user-stories/_template/execution-status.md](./user-stories/_template/execution-status.md) for status tracking.
+
+## Confluence source
+
+- Base URL: `https://epam-team-lkajbv5j.atlassian.net/wiki`
+- Space key: `copilotcap`
+- Space name: `copilotcapstonevanilla-todo`
+- Story discovery: page title or page ID supplied for the execution
+
+The story supplied by Confluence is the source of truth. When a Confluence integration is not available, the workflow records a synchronization blocker and maintains the same overview locally. A PR link is added only after the human approves PR publication and the PR exists.
+
+## Approval boundaries
+
+The repository approval hook enforces separate human approval for:
+
+- production implementation;
+- PR or remote publication;
+- merge actions.
+
+The approval state remains human-managed and local. Agents must not create or change it.
+
+## Eight-phase workflow
+
+1. `/requirements` - requirements elicitation
+2. `/architecture` - architecture design
+3. `/design-review` - independent architecture review
+4. `/implementation-plan` - dependency-ordered plan
+5. `/implement` - approved implementation
+6. `/code-review` - read-only code review
+7. `/verify` - test and documentation verification
+8. `/pull-request` - PR description and changelog preparation
